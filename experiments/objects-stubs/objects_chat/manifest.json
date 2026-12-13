@@ -17,6 +17,9 @@
     },
     {
       "intent": "basecamp.objects.retract"
+    },
+    {
+      "intent": "basecamp.notifications.post"
     }
   ],
   "provides": [

@@ -156,6 +156,13 @@ WalletStubApp {
                 next[k] = { progress: progress, status: progress >= 100 ? "done" : "pending" }
                 moved.push(i)
                 moving = moving || progress < 100
+                // Money moved: worth hearing while elsewhere, nothing to do.
+                if (progress >= 100) {
+                    if (k === "out") app.notify("Sent 12.00 TST to Ada Morrow", "Confirmed on lez.",
+                                                { important: true, level: "success", tag: "tx-out" })
+                    else app.notify("Received 0.0150 BTC", "In your Savings account.",
+                                    { important: true, level: "success", tag: "tx-in" })
+                }
             })
             app.pending = next
             const all = app.txs()
@@ -168,6 +175,17 @@ WalletStubApp {
                 stop()
             }
         }
+    }
+
+    // A transfer that failed: important, with Retry (it opens the app; a
+    // real wallet would show the transfer there and post the outcome under
+    // the same tag, which resolves this one).
+    Timer {
+        interval: 8000
+        running: true
+        onTriggered: app.notify("Sending 5.00 TST to Juno Vale failed",
+                                "The fee went up while it was pending. Nothing left your account.",
+                                { important: true, action: "Retry", level: "error", tag: "tx-juno" })
     }
 
     floodObject: function (seq, now) {

@@ -60,6 +60,24 @@ Item {
         return s.length <= n ? s : s.slice(0, n - 1) + "…"
     }
 
+    // Tells the person something (basecamp.notifications.post), by the rules
+    // in Basecamp's docs/experiments/NOTIFICATIONS.md: `opts` { important,
+    // action, level, tag }. Important only when they would want to hear it
+    // while elsewhere; an action only when there is something to do; the
+    // outcome posted under the same tag resolves it. The app must declare the
+    // intent in metadata.json `uses`.
+    function notify(title, body, opts) {
+        const o = opts || {}
+        const n = { title: clip(title, 80), body: clip(body || "", 300), level: o.level || "info", tag: o.tag || "" }
+        if (o.important) {
+            n.important = true
+            if (o.action) n.action = o.action
+        }
+        logos.request("basecamp.notifications.post", n, function (res) {
+            log("notify \"" + n.title + "\"" + (n.important ? " (important)" : "") + ": " + (res.ok ? "ok" : res.error))
+        })
+    }
+
     // On start, and once more after 2 s if the store did not take it all: the
     // shell may still be registering intents when an app autoloads.
     // `why` is "start", "retry" or "again" (the Publish again button).

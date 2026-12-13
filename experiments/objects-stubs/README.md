@@ -12,6 +12,13 @@ the data is invented and progress is a timer.
 | `objects_news` | Stub News | 6 `news` (`url` as text only) | `open` only |
 | `objects_explorer` | Stub Explorer | 5 `transaction` on `lez` | `view` (recorded) |
 
+**Notifications** (`basecamp.notifications.post`, by the rules in Basecamp's
+`docs/experiments/NOTIFICATIONS.md`): Stub Wallet tells you when each pending transfer is
+confirmed (important, no action) and, 8 s after start, that a transfer to Juno failed (important,
+**Retry**). Stub Chat tells you about a new message from Ada 4 s after start (important,
+**Reply**); replying posts "You replied to …" under the same tag, which resolves it. The shared
+helper is `notify(title, body, { important, action, level, tag })` in `common/StubApp.qml`.
+
 `open` is answered `ok` by every app. Unknown actions answer `bad_request`; an action from any
 requester other than the shell (`main_ui`) answers `failed`.
 

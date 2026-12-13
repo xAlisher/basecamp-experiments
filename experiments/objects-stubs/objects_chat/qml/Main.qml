@@ -148,6 +148,16 @@ ChatStubApp {
                     from: "", time: Date.now(), text: p.text.trim() }
         messages = messages.concat([m])
         publisher.publish([messageObject(m), conversationObject(conv)], null, "reply")
+        // Replied: the outcome, under the message's tag, resolves "Reply".
+        app.notify("You replied to " + conv.name, m.text, { tag: "chat-" + conv.key.slice(5) })
         return { ok: true }
+    }
+
+    // A new direct message: important, with Reply (it opens the app).
+    Timer {
+        interval: 4000
+        running: true
+        onTriggered: app.notify("Ada Morrow", "Got it, thanks! Lunch on Friday?",
+                                { important: true, action: "Reply", tag: "chat-ada" })
     }
 }
